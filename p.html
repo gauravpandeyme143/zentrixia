@@ -1,0 +1,392 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zentrixia Learning Hub — Learn Fast. Learn Smart.</title>
+  <meta name="description" content="Zentrixia Learning Hub — micro-certification programs in AI, Web, UI/UX, Cloud and more." />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous" />
+  <!-- AOS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1724; /* dark navy */
+      --card: #0b1220;
+      --accent: #6ee7b7; /* mint */
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --light-bg: #f6f8fb;
+      --text-light: #e6eef6;
+      --primary: #0ea5a4;
+      --danger: #ff6b6b;
+    }
+    /* Light mode overrides via .light */
+    .light{ --bg: #f6f8fb; --card: #ffffff; --muted:#475569; --text-light:#071124; --glass: rgba(6,12,26,0.04);}    
+
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,var(--bg), #071124); color:var(--text-light); line-height:1.45;}
+
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent), #60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#06202a}
+    nav ul{list-style:none;padding:0;margin:0;display:flex;gap:18px;align-items:center}
+    nav a{color:var(--text-light);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:#022; padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:28px 0}
+    .hero .intro h1{font-size: clamp(28px, 4vw, 42px);margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .hero .actions{display:flex;gap:12px;}
+
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    /* Courses */
+    .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+    .course{padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03)}
+    .course h4{margin:0 0 8px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+    .price{margin-top:10px;font-weight:800}
+
+    /* Programs */
+    .programs{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .prog{flex:1;min-width:220px;padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .badge{background:var(--glass);padding:6px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:8px}
+
+    /* Instructors */
+    .instructors{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .instr{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px}
+    .avatar{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Join form */
+    form{display:grid;gap:10px}
+    input, select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text-light)}
+    button{padding:10px;border-radius:8px;border:0;background:var(--accent);font-weight:700}
+
+    footer{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03)}
+    .footer-grid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+
+    /* Utilities */
+    .flex{display:flex;gap:12px;align-items:center}
+    .muted{color:var(--muted)}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      header{padding:8px 0}
+    }
+
+    /* small tweaks for light theme */
+    .light header{background:transparent}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5)}
+    .modal.show{display:flex}
+    .modal .modal-card{width:90%;max-width:720px}
+
+    /* dashboard preview */
+    .progress{height:14px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0}
+  </style>
+</head>
+<body>
+  <div id="site" class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Z</div>
+        <div>
+          <div style="font-weight:800">Zentrixia</div>
+          <div class="muted" style="font-size:12px">Learn Fast. Learn Smart.</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#instructors">Instructors</a></li>
+          <li><a href="#join">Join Now</a></li>
+          <li><a class="cta" href="#courses">Explore Courses</a></li>
+          <li style="margin-left:8px"><button id="themeBtn" title="Toggle dark/light" style="border:0;background:transparent;color:var(--text-light);font-size:18px"><i class="fa-solid fa-moon"></i></button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="intro" data-aos="fade-up">
+          <h1>Zentrixia Learning Hub — Speed learning for the tech curious</h1>
+          <p>Short immersive micro-certifications (5–15 days) focused on hands-on skills in AI, Web, UI/UX, Cloud and more. Join cohorts, finish projects, earn badges.</p>
+          <div class="actions">
+            <a class="cta" href="#courses">Explore Courses</a>
+            <a href="#join" style="text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03)">Join a Cohort</a>
+            <a href="#" id="previewBtn" style="text-decoration:none;color:var(--text-light);padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03)">Dashboard Preview</a>
+          </div>
+
+          <div style="margin-top:18px" class="card">
+            <div class="flex" style="justify-content:space-between"><div class="muted">Operating Hours</div><div>10:00 AM – 9:00 PM (Mon–Fri)</div></div>
+            <div style="margin-top:8px" class="muted">Contact: hello@zentrixia.tech</div>
+          </div>
+        </div>
+
+        <aside class="card" data-aos="fade-left">
+          <h3 style="margin-top:0">Quick Enrollment</h3>
+          <p class="muted">Pick a course and secure your seat. Most courses: 5–15 days. Practical, project-based.</p>
+          <div style="margin-top:12px">
+            <strong>Popular:</strong>
+            <ul class="muted" style="margin:8px 0 0;padding-left:18px">
+              <li>AI Fundamentals — 7 days</li>
+              <li>Modern Web — 10 days</li>
+              <li>UI/UX Sprint — 5 days</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Courses -->
+      <section id="courses" style="margin-top:28px">
+        <div class="flex" style="justify-content:space-between;align-items:end">
+          <div>
+            <h2 data-aos="fade-right">Courses</h2>
+            <div class="muted">Short, intensive, industry-aligned micro-courses</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <input id="courseSearch" placeholder="Search courses (e.g., AI, Web)" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text-light)" />
+            <select id="levelFilter" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text-light)">
+              <option value="all">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid" data-aos="fade-up">
+          <!-- JS will populate courses -->
+        </div>
+      </section>
+
+      <!-- Programs -->
+      <section id="programs" style="margin-top:28px" data-aos="fade-up">
+        <h2>Signature Programs</h2>
+        <div class="programs">
+          <div class="prog card">
+            <div class="badge"><i class="fa-solid fa-certificate"></i><strong style="margin-left:8px">Zentrixia AI Sprint</strong></div>
+            <h3 style="margin-top:8px">AI Practicum — 7 days</h3>
+            <p class="muted">Hands-on AI workflows: data prep, modeling, evaluation, deployment.</p>
+            <div style="margin-top:10px;font-weight:800">Badge: AI-Sprint</div>
+          </div>
+
+          <div class="prog card">
+            <div class="badge"><i class="fa-solid fa-code"></i><strong style="margin-left:8px">Web Velocity</strong></div>
+            <h3 style="margin-top:8px">Modern Web — 10 days</h3>
+            <p class="muted">Build full stack web apps with modern JS and deployment pipelines.</p>
+            <div style="margin-top:10px;font-weight:800">Badge: Web-Velocity</div>
+          </div>
+
+          <div class="prog card">
+            <div class="badge"><i class="fa-solid fa-paintbrush"></i><strong style="margin-left:8px">Design Sprint</strong></div>
+            <h3 style="margin-top:8px">UI/UX Sprint — 5 days</h3>
+            <p class="muted">Rapid prototyping, user tests, and portfolio-ready UI projects.</p>
+            <div style="margin-top:10px;font-weight:800">Badge: Design-Sprint</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instructors -->
+      <section id="instructors" style="margin-top:28px">
+        <h2>Instructors</h2>
+        <div class="instructors" data-aos="fade-up">
+          <div class="instr card">
+            <div class="avatar" style="background:linear-gradient(135deg,#ffd6a5,#fb7185);color:#08111a">AR</div>
+            <div>
+              <div style="font-weight:800">Ariana Ray</div>
+              <div class="muted">AI Engineer — ML workflows, Model Ops</div>
+            </div>
+          </div>
+
+          <div class="instr card">
+            <div class="avatar" style="background:linear-gradient(135deg,#c7f9cc,#60a5fa);color:#08111a">MK</div>
+            <div>
+              <div style="font-weight:800">Mika Kapoor</div>
+              <div class="muted">Full-Stack Dev — JavaScript, Node, Cloud</div>
+            </div>
+          </div>
+
+          <div class="instr card">
+            <div class="avatar" style="background:linear-gradient(135deg,#fbd1ff,#60a5fa);color:#08111a">SL</div>
+            <div>
+              <div style="font-weight:800">Sam Lee</div>
+              <div class="muted">Product Designer — UX research & prototyping</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Join Now -->
+      <section id="join" style="margin-top:28px">
+        <h2>Join Now</h2>
+        <div class="card" data-aos="fade-up">
+          <form id="joinForm">
+            <input id="name" placeholder="Full name" required />
+            <input id="email" type="email" placeholder="Email address" required />
+            <select id="courseSelect" required>
+              <option value="">Course of Interest</option>
+            </select>
+            <div style="display:flex;gap:8px">
+              <button type="submit">Submit</button>
+              <button type="button" id="clearBtn" style="background:transparent;color:var(--text-light);border:1px solid rgba(255,255,255,0.04)">Clear</button>
+            </div>
+            <div id="joinMsg" class="muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-grid">
+          <div style="max-width:420px">
+            <h3>Zentrixia Learning Hub</h3>
+            <div class="muted">Micro-certifications + Short-term learning. <br> Operating Hours: 10:00 AM – 9:00 PM (Mon–Fri)</div>
+            <div style="margin-top:8px">Contact: <a href="mailto:hello@zentrixia.tech" style="color:var(--text-light);text-decoration:none">hello@zentrixia.tech</a></div>
+          </div>
+
+          <div style="display:flex;gap:18px">
+            <div>
+              <div style="font-weight:800">Quick Links</div>
+              <div class="muted" style="margin-top:8px">Home<br>Courses<br>Programs<br>Instructors</div>
+            </div>
+
+            <div>
+              <div style="font-weight:800">Follow</div>
+              <div style="margin-top:8px" class="muted"><i class="fa-brands fa-linkedin"></i> LinkedIn &nbsp; <i class="fa-brands fa-twitter"></i> X &nbsp; <i class="fa-brands fa-instagram"></i> Instagram</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;text-align:center;color:var(--muted)">© Zentrixia Learning Hub — Design prototype • No real courses sold</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal: Dashboard preview -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card card" style="padding:20px">
+      <h3>Mock Dashboard Preview</h3>
+      <p class="muted">Your learning progress at a glance.</p>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between"><div>AI Fundamentals</div><div>72%</div></div>
+        <div class="progress" style="margin-top:6px"><i id="p1"></i></div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between"><div>Modern Web</div><div>43%</div></div>
+        <div class="progress" style="margin-top:6px"><i id="p2"></i></div>
+      </div>
+      <div style="margin-top:12px;text-align:right">
+        <button id="closeModal" style="padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06)">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({duration:700,once:true});
+
+    const courses = [
+      {id:1,title:'AI Fundamentals',duration:'7 days',level:'Beginner',price:'₹2,499',tag:'AI'},
+      {id:2,title:'Modern Web Development',duration:'10 days',level:'Intermediate',price:'₹3,499',tag:'Web'},
+      {id:3,title:'UI/UX Sprint',duration:'5 days',level:'Beginner',price:'₹1,999',tag:'Design'},
+      {id:4,title:'Cloud Essentials',duration:'8 days',level:'Intermediate',price:'₹2,799',tag:'Cloud'},
+      {id:5,title:'Data Engineering Basics',duration:'12 days',level:'Advanced',price:'₹4,199',tag:'Data'},
+      {id:6,title:'MLOps Crash Course',duration:'9 days',level:'Advanced',price:'₹3,999',tag:'AI'},
+    ];
+
+    function renderCourses(list){
+      const grid = document.getElementById('coursesGrid');
+      grid.innerHTML = '';
+      for(const c of list){
+        const el = document.createElement('div'); el.className='course card';
+        el.innerHTML = `<h4>${c.title}</h4><div class='meta'><div><i class='fa-solid fa-clock'></i> ${c.duration}</div><div><i class='fa-solid fa-chart-simple'></i> ${c.level}</div><div><i class='fa-solid fa-tag'></i> ${c.tag}</div></div><div class='price'>${c.price}</div><div style='margin-top:10px'><button data-id='${c.id}' class='enqBtn' style='padding:8px;border-radius:8px;border:0;background:var(--primary);color:#022;font-weight:700'>Enroll</button></div>`;
+        grid.appendChild(el);
+      }
+    }
+
+    renderCourses(courses);
+
+    // Populate course select
+    const sel = document.getElementById('courseSelect');
+    for(const c of courses){
+      const o = document.createElement('option'); o.value = c.title; o.textContent = `${c.title} — ${c.duration}`; sel.appendChild(o);
+    }
+
+    // Search & filter
+    const search = document.getElementById('courseSearch');
+    const levelFilter = document.getElementById('levelFilter');
+    function applyFilter(){
+      const q = search.value.trim().toLowerCase();
+      const level = levelFilter.value;
+      const filtered = courses.filter(c=>{
+        const matchesQ = c.title.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q);
+        const matchesLevel = level === 'all' || c.level === level;
+        return matchesQ && matchesLevel;
+      });
+      renderCourses(filtered);
+    }
+    search.addEventListener('input', applyFilter);
+    levelFilter.addEventListener('change', applyFilter);
+
+    // Join form
+    document.getElementById('joinForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const course = document.getElementById('courseSelect').value;
+      const msg = document.getElementById('joinMsg');
+      if(!name || !email || !course){ msg.textContent='Please fill all fields.'; return; }
+      msg.textContent = `Thanks ${name}! We'll contact you at ${email} about ${course}.`;
+      this.reset();
+    });
+    document.getElementById('clearBtn').addEventListener('click', ()=>{ document.getElementById('joinForm').reset(); document.getElementById('joinMsg').textContent=''; });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const site = document.getElementById('site');
+    let light = false;
+    function updateTheme(){
+      if(light){ document.body.classList.add('light'); themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>'; }
+      else{ document.body.classList.remove('light'); themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>'; }
+    }
+    themeBtn.addEventListener('click', ()=>{ light = !light; updateTheme(); });
+    updateTheme();
+
+    // Modal preview
+    const modal = document.getElementById('modal');
+    document.getElementById('previewBtn').addEventListener('click', ()=>{ modal.classList.add('show'); modal.setAttribute('aria-hidden','false'); setTimeout(()=>{ document.getElementById('p1').style.width='72%'; document.getElementById('p2').style.width='43%'; },120); });
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); document.getElementById('p1').style.width='0'; document.getElementById('p2').style.width='0'; });
+
+    // Basic enroll button action
+    document.addEventListener('click', function(e){
+      if(e.target.classList.contains('enqBtn')){
+        const id = e.target.dataset.id; const c = courses.find(x=>x.id==id);
+        alert('Enrollment request sent for '+c.title+' — we will contact you at hello@zentrixia.tech');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+  </script>
+</body>
+</html>
